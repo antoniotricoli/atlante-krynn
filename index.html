@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRYNN — Atlante del Mondo di Dragonlance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#111214',
+            panel: '#191b1f',
+            card: '#202329',
+            stoneborder: '#33302b',
+            gold: '#c8a259',
+            bronze: '#8c703c',
+            ivory: '#e6dfd3',
+            parchment: '#f0e6d2',
+            muted: '#9e9689',
+            crimson: '#8f2a2a',
+            crimsonbg: '#2e1515'
+          },
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body, *, *::before, *::after { box-sizing: border-box; }
+    body {
+      background-color: #111214;
+      color: #e6dfd3;
+      font-family: 'Lora', Georgia, serif;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #111214; }
+    ::-webkit-scrollbar-thumb { background: #33302b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8c703c; }
+
+    .drop-cap::first-letter {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      float: left;
+      font-size: 3.1rem;
+      line-height: 0.84;
+      padding-right: 0.55rem;
+      padding-top: 0.2rem;
+      color: #c8a259;
+    }
+    .manuscript-card {
+      background: linear-gradient(155deg, rgba(32, 35, 41, 0.96), rgba(20, 22, 26, 0.98));
+      border: 1px solid #33302b;
+      box-shadow: 0 10px 28px -12px rgba(0,0,0,0.85);
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .manuscript-card:hover { border-color: rgba(200, 162, 89, 0.65); }
+    .ruin-card {
+      background: linear-gradient(155deg, rgba(46, 21, 21, 0.78), rgba(22, 16, 16, 0.96));
+      border: 1px solid #8f2a2a;
+      box-shadow: 0 10px 28px -12px rgba(0,0,0,0.85);
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .ruin-card:hover { border-color: #d65151; }
+    .tree-arrow { transition: transform 0.18s ease; }
+    .tree-arrow.open { transform: rotate(90deg); }
+    .nav-active {
+      background: linear-gradient(90deg, rgba(200, 162, 89, 0.18), transparent);
+      border-left: 2px solid #c8a259;
+      color: #f0e6d2 !important;
+    }
+    .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .session-banner {
+      background:
+        radial-gradient(circle at 80% 25%, rgba(200, 162, 89, 0.18), transparent 55%),
+        linear-gradient(135deg, #251e14 0%, #191b1f 55%, #111214 100%);
+    }
+    .moment-banner {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(143, 42, 42, 0.22), transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(200, 162, 89, 0.16), transparent 50%),
+        linear-gradient(135deg, #1f1717 0%, #191b1f 60%, #111214 100%);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-ivory antialiased min-h-screen flex flex-col lg:flex-row">
+
+  <div id="sidebar-overlay" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+  <!-- SIDEBAR SINISTRA AD ALBERO -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 h-screen w-80 max-w-[90vw] bg-panel border-r border-stoneborder z-50 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-2xl">
+    <div class="p-4 border-b border-stoneborder bg-gradient-to-b from-[#1f1d18] to-panel">
+      <div class="flex items-center justify-between">
+        <button onclick="navigate('home')" class="flex items-center gap-3 text-left group">
+          <svg class="w-8 h-8 text-gold shrink-0 group-hover:scale-105 transition-transform" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="20" cy="20" r="17" stroke-opacity="0.6"/>
+            <path d="M20 4L24 16L36 20L24 24L20 36L16 24L4 20L16 16L20 4Z" fill="rgba(200,162,89,0.2)"/>
+            <circle cx="20" cy="20" r="3" fill="#c8a259"/>
+          </svg>
+          <div>
+            <div class="font-display text-xl font-bold tracking-[0.22em] text-gold leading-none">KRYNN</div>
+            <div class="font-sans text-[10px] uppercase tracking-[0.18em] text-muted mt-1">Atlante di Dragonlance</div>
+          </div>
+        </button>
+        <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 text-muted hover:text-gold" aria-label="Chiudi menu">✕</button>
+      </div>
+
+      <div class="mt-3 relative">
+        <svg class="w-4 h-4 text-gold/70 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+        <input id="search-input" type="text" oninput="handleSearch(this.value)" placeholder="Cerca città, PG, PNG, dei, sessioni..."
+          class="w-full bg-obsidian border border-stoneborder focus:border-gold rounded pl-9 pr-7 py-2 text-xs font-sans text-ivory placeholder-muted/60 outline-none transition-colors" />
+        <button id="search-clear" onclick="clearSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-muted hover:text-gold text-xs" aria-label="Pulisci ricerca">✕</button>
+      </div>
+    </div>
+
+    <nav id="tree-nav" class="flex-1 overflow-y-auto px-2 py-3 space-y-0.5 font-sans text-[13px] select-none"></nav>
+
+    <div class="p-3 border-t border-stoneborder bg-[#141619] space-y-2">
+      <button onclick="openAddModal()" class="w-full py-2 px-3 rounded border border-bronze bg-[#272219] hover:bg-gold hover:text-obsidian text-gold font-display text-xs tracking-wider uppercase transition-colors">
+        + Aggiungi Voce
+      </button>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="exportData()" class="py-1.5 px-2 rounded bg-card border border-stoneborder hover:border-bronze text-muted hover:text-ivory font-sans text-[11px] transition-colors">
+          Esporta JSON
+        </button>
+        <button onclick="document.getElementById('import-file').click()" class="py-1.5 px-2 rounded bg-card border border-stoneborder hover:border-bronze text-muted hover:text-ivory font-sans text-[11px] transition-colors">
+          Importa JSON
+        </button>
+        <input type="file" id="import-file" accept=".json" class="hidden" onchange="importData(event)" />
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENUTO PRINCIPALE -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-30 bg-obsidian/92 backdrop-blur-md border-b border-stoneborder px-4 lg:px-8 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="toggleSidebar(true)" class="lg:hidden p-1.5 rounded border border-stoneborder text-ivory hover:border-gold hover:text-gold" aria-label="Apri menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <nav id="breadcrumb" class="flex items-center gap-1.5 font-sans text-xs text-muted overflow-x-auto whitespace-nowrap"></nav>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="navigate('sessions')" class="hidden sm:inline-flex items-center px-3 py-1.5 rounded border border-stoneborder hover:border-gold/60 text-muted hover:text-gold font-display text-[11px] tracking-wider uppercase transition-colors">
+          Sessioni
+        </button>
+        <button onclick="navigate('momenti')" class="hidden md:inline-flex items-center px-3 py-1.5 rounded border border-stoneborder hover:border-gold/60 text-muted hover:text-gold font-display text-[11px] tracking-wider uppercase transition-colors">
+          Momenti
+        </button>
+        <button onclick="navigate('templates')" class="hidden lg:inline-flex items-center px-3 py-1.5 rounded border border-stoneborder hover:border-gold/60 text-muted hover:text-gold font-display text-[11px] tracking-wider uppercase transition-colors">
+          Template
+        </button>
+        <button onclick="openAddModal()" class="px-3 py-1.5 rounded border border-bronze bg-[#272219] hover:bg-gold hover:text-obsidian text-gold font-display text-[11px] tracking-wider uppercase transition-colors">
+          + Aggiungi
+        </button>
+      </div>
+    </header>
+
+    <main id="view" class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-8"></main>
+
+    <footer class="border-t border-stoneborder bg-[#141619] py-5 px-6 text-center sm:text-left">
+      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 font-sans text-xs text-muted">
+        <div><span class="font-display text-gold tracking-widest uppercase">KRYNN</span> • Atlante del Mondo di Dragonlance</div>
+        <div class="flex flex-wrap justify-center items-center gap-4">
+          <button onclick="navigate('ansalon')" class="hover:text-gold">Ansalon</button>
+          <button onclick="navigate('nerathys')" class="hover:text-gold">Nerathys</button>
+          <button onclick="navigate('sessions')" class="hover:text-gold">Sessioni</button>
+          <button onclick="navigate('momenti')" class="hover:text-gold">Momenti Memorabili</button>
+          <button onclick="navigate('templates')" class="hover:text-gold">Template</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODALE AGGIUNGI / MODIFICA VOCE -->
+  <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-panel border border-bronze rounded-lg w-full max-w-xl max-h-[92vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 mb-4 border-b border-stoneborder pb-3">
+        <div>
+          <h2 id="modal-title" class="font-display text-xl text-gold tracking-wider">Aggiungi Nuova Voce</h2>
+        </div>
+        <button onclick="closeAddModal()" class="text-muted hover:text-gold text-lg leading-none" aria-label="Chiudi">✕</button>
+      </div>
+
+      <form id="entry-form" onsubmit="saveEntry(event)" class="space-y-4 font-sans text-sm">
+        <input type="hidden" id="f-edit-id" />
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-gold mb-1">Sezione</label>
+            <select id="f-continent" onchange="onContinentChange(this.value)" class="w-full bg-obsidian border border-stoneborder focus:border-gold rounded px-3 py-2 text-ivory outline-none">
+              <option value="ansalon">Ansalon</option>
+              <option value="nerathys">Nerathys</option>
+              <option value="sessioni">Sessioni</option>
+              <option value="momenti">Momenti Memorabili</option>
+            </select>
+          </div>
+          <div id="f-category-wrap">
+            <label class="block text-[11px] uppercase tracking-wider text-gold mb-1">Categoria</label>
+            <select id="f-category" class="w-full bg-obsidian border border-stoneborder focus:border-gold rounded px-3 py-2 text-ivory outline-none"></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-gold mb-1">Nome / Titolo *</label>
+          <input id="f-title" type="text" required placeholder="es. Sessione 04, La Caduta sul Ponte..."
+            class="w-full bg-obsidian border border-stoneborder focus:border-gold rounded px-3 py-2 text-ivory outline-none" />
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-gold mb-1">Sottotitolo / Data</label>
+            <input id="f-subtitle" type="text" placeholder="es. Vogler • Solamnia"
+              class="w-full bg-obsidian border border-stoneborder focus:border-gold rounded px-3 py-2 text-ivory outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-gold mb-1">Stato / Tipo</label>
+            <input id="f-meta" type="text" placeholder="es. Umano • Epico • Completata"
+              class="w-full bg-obsidian border border-stoneborder focus:border-gold rounded px-3 py-2 text-ivory outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-gold mb-1">Descrizione / Riassunto Breve *</label>
+          <textarea id="f-desc" required rows="3" placeholder="Descrizione o riassunto breve..."
+            class="w-full bg-obsidian border border-stoneborder focus:border-gold rounded px-3 py-2 text-ivory outline-none resize-y"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-gold mb-1">Dettagli / Storia / Citazione</label>
+          <textarea id="f-history" rows="6" placeholder="Svolgimento completo, storia, citazione memorabile..."
+            class="w-full bg-obsidian border border-stoneborder focus:border-gold rounded px-3 py-2 text-ivory outline-none resize-y"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-stoneborder">
+          <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded border border-stoneborder text-muted hover:text-ivory font-sans text-xs">Annulla</button>
+          <button type="submit" class="px-5 py-2 rounded border border-bronze bg-[#272219] hover:bg-gold hover:text-obsidian text-gold font-display text-xs uppercase tracking-wider transition-colors">Salva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded border border-gold/60 bg-panel text-parchment font-sans text-xs shadow-2xl"></div>
+
+  <script>
+    const STRUCTURE = [
+      { id: 'geografia', label: 'Geografia e territori', subs: [
+        { id: 'regioni', label: 'Regioni' },
+        { id: 'montagne', label: 'Montagne' },
+        { id: 'foreste', label: 'Foreste' },
+        { id: 'fiumi', label: 'Fiumi e laghi' },
+        { id: 'mari', label: 'Mari e coste' }
+      ]},
+      { id: 'citta', label: 'Città e insediamenti', subs: [
+        { id: 'citta-principali', label: 'Città principali' },
+        { id: 'villaggi', label: 'Villaggi' },
+        { id: 'fortezze', label: 'Fortezze' },
+        { id: 'rovine', label: 'Rovine e insediamenti abbandonati' }
+      ]},
+      { id: 'popoli', label: 'Popoli e culture', subs: [
+        { id: 'razze', label: 'Razze' },
+        { id: 'regni', label: 'Regni' },
+        { id: 'culture', label: 'Culture' },
+        { id: 'tradizioni', label: 'Tradizioni' }
+      ]},
+      { id: 'personaggi', label: 'Personaggi', subs: [
+        { id: 'pg', label: 'PG (La Compagnia)' },
+        { id: 'png', label: 'PNG' },
+        { id: 'alleati', label: 'Alleati' },
+        { id: 'antagonisti', label: 'Antagonisti' },
+        { id: 'personaggi-storici', label: 'Personaggi storici' }
+      ]},
+      { id: 'organizzazioni', label: 'Organizzazioni e fazioni', subs: [
+        { id: 'ordini', label: 'Ordini cavallereschi' },
+        { id: 'org-magiche', label: 'Organizzazioni magiche' },
+        { id: 'fazioni', label: 'Fazioni politiche' },
+        { id: 'gilde', label: 'Gilde e associazioni' }
+      ]},
+      { id: 'religione', label: 'Religione e divinità', subs: [
+        { id: 'dei-luce', label: 'Dei della Luce' },
+        { id: 'dei-equilibrio', label: 'Dei dell’Equilibrio' },
+        { id: 'dei-tenebre', label: 'Dei delle Tenebre' },
+        { id: 'templi-culti', label: 'Templi e culti' }
+      ]},
+      { id: 'storia', label: 'Storia e cronologia', subs: [
+        { id: 'ere', label: 'Ere storiche' },
+        { id: 'guerre', label: 'Guerre' },
+        { id: 'eventi', label: 'Eventi importanti' },
+        { id: 'storia-pg', label: 'Personaggi storici' }
+      ]},
+      { id: 'luoghi', label: 'Luoghi d’interesse', subs: [
+        { id: 'templi', label: 'Templi' },
+        { id: 'dungeon', label: 'Dungeon' },
+        { id: 'monumenti', label: 'Monumenti' },
+        { id: 'leggendari', label: 'Luoghi leggendari' }
+      ]}
+    ];
+
+    const TEMPLATES = [
+      {
+        id: 'tpl-regione', label: 'Template — Regione', defaultCont: 'nerathys', defaultCat: 'regioni',
+        subtitle: 'Scheda Geografica Regionale',
+        raw: `[NOME DELLA REGIONE]\nContinente: [Ansalon / Nerathys] | Stato: [Esplorata / Pericolosa / Inaccessibile]\n\nPanoramica:\n[Breve descrizione atmosferica di 2-3 righe su clima, paesaggio e tono.]\n\nGeografia e Clima:\n- Territorio: [Montagne, pianure, coste, paludi, foreste...]\n- Risorse principali: [Agricoltura, miniere, pesca, commercio...]\n\nInsediamenti Principali:\n- [Nome Città / Villaggio]\n\nPopoli e Fazioni:\n- Popoli: [Razze e culture dominanti]\n- Fazioni: [Gilde, ordini o eserciti presenti]`
+      },
+      {
+        id: 'tpl-citta', label: 'Template — Città / Villaggio / Fortezza', defaultCont: 'nerathys', defaultCat: 'citta-principali',
+        subtitle: 'Scheda Insediamento',
+        raw: `[NOME CITTÀ / INSEDIAMENTO]\nRegione: [Es. Solamnia / Costa Infranta] | Stato: [Attiva / Sotto assedio / Distrutta]\n\nScheda Rapida:\n- Popolazione: [Numero e razze principali]\n- Governo: [Consiglio, Signore, Gilde...]\n- Difese: [Mura, milizia, porto fortificato...]\n\nDescrizione Generale:\n[Aspetto, odori, suoni, architettura.]\n\nQuartieri e Luoghi Principali:\n- [Nome Quartiere / Taverna / Mercato]\n\nPNG Rilevanti e Fazioni:\n- [Nomi e organizzazioni attive in città]`
+      },
+      {
+        id: 'tpl-personaggio', label: 'Template — Personaggio (PG / Alleato / Antagonista)', defaultCont: 'ansalon', defaultCat: 'pg',
+        subtitle: 'Scheda Biografica Completa',
+        raw: `[NOME COMPLETO]\nAppellativo: [Es. Il Cacciatore Caduto]\nRazza: [Razza] | Ruolo/Classe: [Es. Ranger, Cavaliere]\nAffiliazione: [Fazione] | Stato: [Vivo / Disperso / Deceduto]\n\nDescrizione Fisica:\n[Età apparente, tratti distintivi, abbigliamento, armi o simboli.]\n\nPersonalità:\n- Tratti: [Come parla e si comporta]\n- Obiettivi: [Cosa vuole ottenere]\n- Segreti: [Eventuali conflitti nascosti]\n\nStoria e Backstory:\n[Passato, eventi chiave e motivazioni.]`
+      },
+      {
+        id: 'tpl-png', label: 'Template — PNG Minore / Mercante', defaultCont: 'nerathys', defaultCat: 'png',
+        subtitle: 'Scheda Rapida da Tavolo',
+        raw: `[NOME DEL PNG]\nOccupazione: [Es. Oste, Fabbro, Rigattiere] | Luogo: [Città o Taverna]\n\n- Aspetto: [1-2 frasi per descriverlo al tavolo]\n- Atteggiamento / Voce: [Es. Scontroso ma onesto]\n- Cosa vende / offre: [Servizi, merci, informazioni]\n- Dicerie che conosce: [Indizi per la campagna]`
+      },
+      {
+        id: 'tpl-organizzazione', label: 'Template — Organizzazione / Fazione / Gilda', defaultCont: 'nerathys', defaultCat: 'fazioni',
+        subtitle: 'Scheda Fazione',
+        raw: `[NOME ORGANIZZAZIONE]\nTipo: [Ordine / Gilda / Culto / Esercito] | Motto: "[Motto]"\n\nObiettivi:\n[Cosa rappresenta e quali sono i suoi scopi.]\n\nStruttura Gerarchica:\n- Leader: [Chi comanda]\n- Membri noti: [Nomi]\n\nBase operativa: [Città o fortezza]\nAlleati / Nemici: [Relazioni con altre fazioni]`
+      },
+      {
+        id: 'tpl-luogo', label: 'Template — Luogo d’interesse / Dungeon', defaultCont: 'nerathys', defaultCat: 'dungeon',
+        subtitle: 'Scheda Dungeon / Rovine',
+        raw: `[NOME DEL LUOGO / DUNGEON]\nTipo: [Dungeon / Tempio / Rovine] | Posizione: [Regione]\n\nDescrizione:\n[Aspetto esterno, atmosfera, condizioni d'accesso.]\n\nStruttura e Aree Principali:\n- Ingresso / Livello 1: [Descrizione]\n- Livelli Interni: [Stanze, trappole, enigmi]\n\nMinacce e Tesori:\n- Creature / Difensori: [Mostri o fazioni]\n- Ricompense / Indizi: [Oggetti, lettere, reliquie]`
+      },
+      {
+        id: 'tpl-divinita', label: 'Template — Divinità / Culto', defaultCont: 'nerathys', defaultCat: 'templi-culti',
+        subtitle: 'Scheda Pantheon',
+        raw: `[NOME DIVINITÀ / CULTO]\nAllineamento: [Luce / Equilibrio / Tenebre] | Titolo: [Titolo]\n\n- Domini: [Es. Guerra, Luce, Tempesta, Morte]\n- Simbolo Sacro: [Descrizione visiva]\n- Fedeli e Clero: [Come sono organizzati i templi]\n- Dogmi: [Cosa pretende dai seguaci]`
+      },
+      {
+        id: 'tpl-evento', label: 'Template — Evento Storico / Guerra', defaultCont: 'nerathys', defaultCat: 'eventi',
+        subtitle: 'Scheda Cronologia',
+        raw: `[NOME EVENTO / GUERRA]\nEpoca / Data: [Era e anno] | Luogo: [Regione]\n\nRiassunto:\n[Cos'è successo in breve.]\n\nSchieramenti:\n- Fazione A vs Fazione B\n\nConseguenze:\n[Come ha cambiato il mondo di gioco.]`
+      },
+      {
+        id: 'tpl-sessione', label: 'Template — Sessione / Riassunto', defaultCont: 'sessioni', defaultCat: 'diario',
+        subtitle: 'Capitolo del Diario di Campagna',
+        raw: `Data di gioco: [gg/mm/aaaa] | Luogo: [Regione / Città / Dungeon] | Presenti: [Nomi PG]\n\nRiassunto Breve (3 righe):\n[Breve recap per chi si è perso la sessione o vuole un ripasso veloce.]\n\nCosa è successo:\n- Parte 1: [Inizio, indagini, incontri]\n- Parte 2: [Svolgimento, dialoghi importanti o combattimenti]\n- Parte 3 (Finale / Cliffhanger): [Dove ci siamo fermati]\n\nPNG e Luoghi Incontrati:\n- PNG: [Nomi]\n- Luoghi: [Nomi]\n\nIndizi, Bottino e Obiettivi:\n- Indizi scoperti: [Lettere, voci, segreti]\n- Bottino / Ricompense: [Oggetti, monete d'oro]\n- Prossimo obiettivo: [Cosa deve fare il gruppo]`
+      },
+      {
+        id: 'tpl-momento', label: 'Template — Momento Memorabile', defaultCont: 'momenti', defaultCat: 'momento',
+        subtitle: 'Impresa, Colpo di Scena o Citazione Epica',
+        raw: `Sessione: [Numero / Titolo Sessione] | Luogo: [Regione / Città / Dungeon] | Protagonisti: [Nomi PG / PNG]\n\nLa Scena:\n[Racconta in breve cosa è successo: l'azione decisiva, il tiro fortunato, il colpo di scena o il momento esilarante.]\n\nCitazione Memorabile:\n"[La frase esatta pronunciata durante la scena]"\n\nPerché ce lo ricorderemo:\n[Conseguenze, leggende nate al tavolo o cicatrici rimaste nella storia.]`
+      }
+    ];
+
+    const DEITIES = {
+      'dei-luce': {
+        title: 'Dei della Luce',
+        color: 'border-gold text-gold',
+        list: [
+          { name: 'Paladine', title: 'Il Drago di Platino', align: 'LB', domains: 'Luce, Guerra', symbol: 'Triangolo d’argento', desc: 'Capo degli Dei della Luce, patrono della giustizia, dei Cavalieri di Solamnia e della speranza contro la tirannia di Takhisis.' },
+          { name: 'Branchala', title: 'Il Re dei Bardi', align: 'NB', domains: 'Luce', symbol: 'Arpa del bardo', desc: 'Divinità della musica, della poesia e della gioia dello spirito; ispira coraggio anche nei giorni più oscuri.' },
+          { name: 'Habbakuk', title: 'La Fenice Azzurra', align: 'NB', domains: 'Natura, Tempesta', symbol: 'Uccello azzurro', desc: 'Protettore della natura selvaggia, degli animali, dei marinai e della persistenza della vita dopo la distruzione.' },
+          { name: 'Kiri-Jolith', title: 'Spada di Giustizia', align: 'LB', domains: 'Guerra', symbol: 'Corna di bisonte', desc: 'Dio dell’onore in battaglia, della lealtà e della difesa degli innocenti; guida i Cavalieri della Spada.' },
+          { name: 'Majere', title: 'Maestro della Mente', align: 'LB', domains: 'Conoscenza, Ordine', symbol: 'Mantide di rame', desc: 'Divinità della meditazione, della disciplina e della ricerca della verità interiore.' },
+          { name: 'Mishakal', title: 'La Portatrice di Luce', align: 'LB', domains: 'Conoscenza, Vita', symbol: 'Segno blu dell’infinito', desc: 'Dea della guarigione, della compassione e della conoscenza perduta; i suoi chierici portano speranza nelle terre devastate.' },
+          { name: 'Solinari', title: 'L’Occhio Bianco', align: 'LB', domains: 'Magia (Vesti Bianche)', symbol: 'Cerchio bianco o sfera', desc: 'Dio della luna bianca e patrono dei Maghi dalle Vesti Bianche dell’Alta Stregoneria.' }
+        ]
+      },
+      'dei-equilibrio': {
+        title: 'Dei dell’Equilibrio',
+        color: 'border-sky-400/70 text-sky-300',
+        list: [
+          { name: 'Gilean', title: 'Il Saggio', align: 'N', domains: 'Conoscenza', symbol: 'Libro aperto', desc: 'Capo degli Dei dell’Equilibrio, custode del Tobril e osservatore imparziale della storia di Krynn.' },
+          { name: 'Chislev', title: 'La Bestia', align: 'N', domains: 'Natura', symbol: 'Piuma', desc: 'Dea della natura incontaminata, delle stagioni e dell’istinto vitale che lega tutte le creature.' },
+          { name: 'Lunitari', title: 'La Fanciulla Rossa', align: 'N', domains: 'Magia (Vesti Rosse)', symbol: 'Cerchio o sfera rossa', desc: 'Dea della luna rossa, patrona dell’equilibrio arcano e dei Maghi dalle Vesti Rosse.' },
+          { name: 'Reorx', title: 'Il Forgiatore', align: 'N', domains: 'Forgia, Conoscenza', symbol: 'Martello da fabbro', desc: 'Dio della forgiatura, della creazione e del lavoro; creatore dei nani e ispiratore degli artigiani.' },
+          { name: 'Shinare', title: 'L’Ala d’Argento', align: 'N', domains: 'Conoscenza, Inganno', symbol: 'Ala di grifone', desc: 'Dea del commercio, dell’industria e della ricchezza ottenuta con l’ingegno.' },
+          { name: 'Sirrion', title: 'Il Fuoco Fluente', align: 'N', domains: 'Natura', symbol: 'Fiamma multicolore', desc: 'Dio dell’alchimia, del cambiamento e della fiamma creativa e distruttiva.' },
+          { name: 'Zivilyn', title: 'L’Albero della Vita', align: 'N', domains: 'Conoscenza', symbol: 'Grande albero verde o d’oro', desc: 'Dio della saggezza e del tempo, connesso al passato, presente e futuro.' }
+        ]
+      },
+      'dei-tenebre': {
+        title: 'Dei delle Tenebre',
+        color: 'border-crimson text-red-400',
+        list: [
+          { name: 'Takhisis', title: 'La Regina dei Draghi', align: 'LM', domains: 'Inganno, Guerra', symbol: 'Mezzaluna nera', desc: 'Capo degli Dei delle Tenebre, sovrana dell’Esercito dei Draghi e nemica eterna di Paladine.' },
+          { name: 'Chemosh', title: 'Signore dei Non Morti', align: 'NM', domains: 'Morte', symbol: 'Teschio giallo', desc: 'Divinità della necromanzia, della corruzione della carne e della falsa immortalità.' },
+          { name: 'Hiddukel', title: 'Principe delle Menzogne', align: 'CM', domains: 'Inganno', symbol: 'Bilancia rotta', desc: 'Dio dell’avidità, degli affari sleali e dell’inganno mercantile.' },
+          { name: 'Morgion', title: 'Il Signore della Pestilenza', align: 'NM', domains: 'Morte', symbol: 'Cappuccio con due occhi rossi', desc: 'Divinità delle malattie, del decadimento e della putrefazione.' },
+          { name: 'Nuitari', title: 'La Luna Nera', align: 'LM', domains: 'Magia (Vesti Nere)', symbol: 'Cerchio nero o sfera', desc: 'Dio della luna nera invisibile e patrono dei Maghi dalle Vesti Nere.' },
+          { name: 'Sargonnas', title: 'Il Flagello', align: 'LM', domains: 'Guerra', symbol: 'Pugno rosso stilizzato', desc: 'Dio della vendetta, della furia cieca e del fuoco distruttivo.' },
+          { name: 'Zeboim', title: 'La Regina Nera', align: 'CM', domains: 'Tempesta', symbol: 'Guscio di tartaruga', desc: 'Dea delle tempeste marine, dell’invidia e delle acque traditrici.' }
+        ]
+      }
+    };
+
+    const DEFAULT_ENTRIES = [
+      { id:'solamnia', continent:'ansalon', category:'regioni', title:'Solamnia', subtitle:'Terra dei Cavalieri', meta:'Regione Esplorata',
+        desc:'Vasta terra di pianure fertili, coste battute dal vento e fortezze di pietra nel nord-ovest di Ansalon, culla dei leggendari Cavalieri di Solamnia.',
+        history:'Dopo il Cataclisma l’antico prestigio dei Cavalieri si è offuscato tra la popolazione comune, ma l’avanzata dell’Esercito dei Draghi (Ala Rossa) proveniente da est sta spingendo le città libere a stringere nuove alleanze. Comprende il bacino del fiume Vingaard, la baia di Kalaman e i Monti Dargaard.' },
+      { id:'lande-settentrionali', continent:'ansalon', category:'regioni', title:'Lande Settentrionali', subtitle:'Frontiera Inospitale', meta:'Regione di Confine',
+        desc:'Territorio aspro e paludoso a nord-est di Kalaman, caratterizzato da foreste nebbiose, acquitrini e colline rocciose.',
+        history:'Rappresentano il principale corridoio d’accesso per l’Ala Rossa diretta verso Kalaman e il cuore di Solamnia, teatro di imboscate, avamposti nemici e antiche rovine pre-Cataclisma.' },
+      { id:'monti-dargaard', continent:'ansalon', category:'montagne', title:'Monti Dargaard', subtitle:'Le Cime Maledette', meta:'Catena Montuosa',
+        desc:'Aspro massiccio montuoso al confine orientale di Solamnia, avvolto da tempeste perenni e pareti di roccia nera.',
+        history:'Nessun mercante osa avvicinarsi alle sue vette dopo il tramonto, poiché ospitano Fortezza Dargaard, prigione eterna del Cavaliere della Morte Lord Soth.' },
+      { id:'boschi-vingaard', continent:'ansalon', category:'foreste', title:'Boschi del Vingaard', subtitle:'Foreste Fluviali', meta:'Area Boschiva',
+        desc:'Fitte macchie di querce, pini e salici che fiancheggiano le anse del fiume Vingaard e le colline circostanti.',
+        history:'Offrono rifugio a pattuglie di esploratori, cacciatori e civili in fuga durante le tensioni lungo la frontiera.' },
+      { id:'fiume-vingaard', continent:'ansalon', category:'fiumi', title:'Fiume Vingaard', subtitle:'La Via d’Acqua di Solamnia', meta:'Fiume Principale',
+        desc:'Il corso d’acqua più importante di Solamnia, arteria commerciale vitale che sfocia nel Mare di Cristallo presso Kalaman.',
+        history:'Lungo le sue rive sorgeva il villaggio di Vogler; è tramite le sue acque che i profughi sono fuggiti verso la salvezza a Kalaman.' },
+      { id:'mare-di-cristallo', continent:'ansalon', category:'mari', title:'Mare di Cristallo', subtitle:'Acque Settentrionali', meta:'Mare e Coste',
+        desc:'Vasto bacino marino a nord di Solamnia, lungo cui sorgono i grandi porti commerciali di Kalaman e Palanthas.',
+        history:'Soggetto a nebbie fitte e scorrerie, collega le coste occidentali di Solamnia alle rotte orientali.' },
+      { id:'vogler', continent:'ansalon', category:'villaggi', title:'Vogler', subtitle:'Il Villaggio sul Fiume', meta:'DISTRUTTA', destroyed:true,
+        desc:'Un tempo pacifico villaggio di pescatori celebre per la Festa del Martin Pescatore, costruito su un’ansa fertile del fiume Vingaard.',
+        history:'Ospitò la commemorazione di Ispin Verdescudo prima di essere investito e raso al suolo dall’Ala Rossa dell’Esercito dei Draghi. Grazie alla difesa guidata da Becklin Uth Viharin e Darrett Altobardo, parte della popolazione riuscì a fuggire su chiatte verso Kalaman.' },
+      { id:'kalaman', continent:'ansalon', category:'citta-principali', title:'Kalaman', subtitle:'Il Bastione sulla Baia', meta:'Città Fortificata',
+        desc:'Grande città portuale fortificata a nord-est di Vogler, protetta da alte mura di pietra grigia e un porto ben difeso.',
+        history:'Ultimo baluardo libero capace di opporsi all’avanzata dell’Esercito dei Draghi. Accoglie i profughi di Vogler e coordina le operazioni militari verso le Lande Settentrionali dal Castello di Kalaman.' },
+      { id:'solanthus', continent:'ansalon', category:'citta-principali', title:'Solanthus', subtitle:'Città della Corona', meta:'Città Principale',
+        desc:'Storica città di Solamnia situata nell’entroterra meridionale, famosa per le sue mura imponenti e la tradizione cavalleresca.',
+        history:'Antica roccaforte legata ai Cavalieri di Solamnia, resta uno dei principali centri politici e difensivi della regione.' },
+      { id:'palanthas', continent:'ansalon', category:'citta-principali', title:'Palanthas', subtitle:'La Città Intoccabile', meta:'Metropoli Portuale',
+        desc:'Sontuosa metropoli adagiata in una baia protetta, celebre per il marmo bianco, la Grande Biblioteca di Astinus e la Torre dell’Alta Stregoneria.',
+        history:'Rimasta miracolosamente illesa durante il Cataclisma, vanta il porto più grande del nord di Ansalon.' },
+      { id:'fortezza-dargaard', continent:'ansalon', category:'fortezze', title:'Fortezza Dargaard', subtitle:'La Dimora della Rosa Nera', meta:'Fortezza Maledetta',
+        desc:'Mastodontica cittadella in rovina arroccata sui Monti Dargaard, avvolta da silenzio innaturale e cenere.',
+        history:'Un tempo dimora di Lord Soth, durante il Cataclisma fu inghiottita dal fuoco divino. Oggi è la prigione eterna del Cavaliere della Morte e delle sue Banshee.' },
+      { id:'citta-perduta', continent:'ansalon', category:'rovine', title:'La Città Perduta', subtitle:'Rovine delle Lande', meta:'Rovine Antiche',
+        desc:'Insediamento dimenticato nelle terre selvagge a nord di Kalaman, soffocato dalla nebbia e dalla vegetazione.',
+        history:'Conserva architetture antecedenti al Cataclisma e iscrizioni dimenticate legate alla storia antica di Ansalon.' },
+      { id:'popoli-ansalon', continent:'ansalon', category:'razze', title:'Popoli di Ansalon', subtitle:'Umani, Elfi, Nani, Kender e Draconici', meta:'Etnografie',
+        desc:'Panoramica delle principali stirpi che popolano il continente: gli Umani (maggioranza a Solamnia), gli Elfi di Qualinesti e Silvanesti, i Nani delle montagne, i curiosi Kender e i temuti Draconici.',
+        history:'I Draconici sono una recente e mostruosa minaccia creata dalla magia oscura dell’Esercito dei Draghi corrompendo uova di drago metallico.' },
+      { id:'stati-solamnia', continent:'ansalon', category:'regni', title:'Stati di Solamnia', subtitle:'Città Libere e Nobiltà', meta:'Assetto Politico',
+        desc:'Un insieme di città autonome e tenute nobiliari unite da tradizioni comuni e dall’influenza, oggi contrastata, dei Cavalieri.',
+        history:'Dopo il Cataclisma ogni grande città (come Kalaman o Palanthas) gestisce autonomamente la propria difesa tramite consigli cittadini.' },
+      { id:'cultura-solamnica', continent:'ansalon', category:'culture', title:'Cultura Solamnica', subtitle:'Est Sularus Oth Mithas', meta:'Usanze e Valori',
+        desc:'Società profondamente legata al codice dell’onore ("Il mio onore è la mia vita"), alla memoria degli antenati e al rispetto per il lavoro nei campi e sul fiume.',
+        history:'I guerrieri e i nobili solamnici portano tradizionalmente lunghi baffi curati come segno di distinzione.' },
+      { id:'festa-martin-pescatore', continent:'ansalon', category:'tradizioni', title:'Festa del Martin Pescatore', subtitle:'Celebrazione di Vogler', meta:'Tradizione Locale',
+        desc:'Storica festa annuale di Vogler dedicata alla memoria delle battaglie passate e al coraggio dei difensori locali.',
+        history:'Durante la festa si allestivano bancarelle lungo il fiume e si inscenava una battaglia simulata con armi di legno in ricordo delle gesta di eroi come Ispin Verdescudo.' },
+      { id:'becklin', continent:'ansalon', category:'alleati', title:'Becklin Uth Viharin', subtitle:'Cavaliere della Corona', meta:'Umana • Alleata',
+        desc:'Veterana dal portamento fiero, segnata da anni di servizio. Indossa un’armatura solamnica ben curata con l’insegna del Martin Pescatore.',
+        history:'Vecchia compagna d’armi di Ispin Verdescudo e mentore di Darrett Altobardo. Ha guidato la difesa di Vogler durante l’assalto dell’Ala Rossa per proteggere l’evacuazione dei civili.' },
+      { id:'darrett', continent:'ansalon', category:'alleati', title:'Darrett Altobardo', subtitle:'Scudiero di Solamnia', meta:'Umano • Alleato',
+        desc:'Giovane determinato dallo sguardo deciso, ancora equipaggiato con l’armatura da scudiero e uno scudo segnato dalle prime vere battaglie.',
+        history:'Addestrato da Becklin Uth Viharin, sogna di diventare un vero Cavaliere di Solamnia e combatte in prima linea per difendere i profughi di Vogler.' },
+      { id:'ispin', continent:'ansalon', category:'personaggi-storici', title:'Ispin Verdescudo', subtitle:'L’Eroe del Passato', meta:'Umano',
+        desc:'Carismatico avventuriero celebre per il suo scudo laccato di verde, la barba folta e la risata contagiosa.',
+        history:'In gioventù visse innumerevoli avventure al fianco di Becklin, difendendo i villaggi di Solamnia e guadagnandosi l’eterno affetto di Vogler.' },
+      { id:'lord-soth', continent:'ansalon', category:'antagonisti', title:'Lord Soth', subtitle:'Il Cavaliere della Rosa Nera', meta:'Cavaliere della Morte',
+        desc:'Imponente figura in armatura gotica annerita dal fuoco spettrale, incisa col simbolo di una rosa nera appassita.',
+        history:'Loren Soth era un nobile Cavaliere della Rosa incaricato dagli dei di fermare l’arroganza del Re Prete di Istar. Ingannato lungo il cammino da menzogne sulla fedeltà della moglie, abbandonò la missione sacra per tornare a Fortezza Dargaard. Quando il Cataclisma colpì Krynn, le fiamme divine lo trasformarono in un Cavaliere della Morte condannato al rimorso eterno.' },
+      { id:'randel', continent:'ansalon', category:'antagonisti', title:'Randel "Sorriso di Ferro"', subtitle:'Ironsight • Capitano Mercenario', meta:'Umano • Antagonista',
+        desc:'Veterano brutale e astuto, noto per il suo sorriso cinico e metallico e l’armatura pesante segnata dalle battaglie.',
+        history:'Comandante senza scrupoli di una banda di mercenari al soldo dell’Esercito dei Draghi durante le operazioni contro Vogler e Solamnia.' },
+      { id:'mercenari-randel', continent:'ansalon', category:'png', title:'Mercenari di Randel', subtitle:'I Segugi di Ferro', meta:'Banda Armata',
+        desc:'Tagliagole, veterani disonorati e balestrieri addestrati al comando di Randel "Sorriso di Ferro".',
+        history:'Svolgono ricognizioni, intimidazioni e saccheggi per conto dell’Ala Rossa nelle terre di confine.' },
+      { id:'cavalieri-solamnia', continent:'ansalon', category:'ordini', title:'Cavalieri di Solamnia', subtitle:'Est Sularus Oth Mithas', meta:'Ordine Cavalleresco',
+        desc:'Leggendaria fratellanza guerriera divisa in tre ordini: Ordine della Corona (lealtà e obbedienza), Ordine della Spada (coraggio ed eroismo) e Ordine della Rosa (saggezza e giustizia).',
+        history:'Sebbene guardati con sospetto da parte della popolazione dopo il Cataclisma, restano il baluardo più solido dell’onore e della difesa di Solamnia.' },
+      { id:'maghi-alta-stregoneria', continent:'ansalon', category:'org-magiche', title:'Maghi dell’Alta Stregoneria', subtitle:'Le Tre Vesti', meta:'Ordine Arcano',
+        desc:'Custodi della magia arcana su Krynn, legati alle tre lune: Solinari (Vesti Bianche), Lunitari (Vesti Rosse) e Nuitari (Vesti Nere).',
+        history:'Ogni mago che aspira a poteri superiori deve superare la pericolosa Prova dell’Alta Stregoneria.' },
+      { id:'esercito-draghi', continent:'ansalon', category:'fazioni', title:'Esercito dei Draghi (Ala Rossa)', subtitle:'Le Legioni di Takhisis', meta:'Fazione Ostile',
+        desc:'Formidabile forza d’invasione devota alla Regina dei Draghi, composta da fanteria disciplinata, mercenari spietati, draconici e draghi cromatici.',
+        history:'L’Ala Rossa guida l’offensiva contro Solamnia, responsabile della distruzione di Vogler e della pressione su Kalaman.' },
+      { id:'gilda-ladri', continent:'ansalon', category:'gilde', title:'Gilda dei Ladri e Mercanti Ombra', subtitle:'Rete Clandestina', meta:'Gilda',
+        desc:'Rete di contrabbandieri, spie e ricettatori attiva nei porti e nei bassifondi delle città libere di Solamnia.',
+        history:'Approfitta del caos bellico per commerciare informazioni e merci rare, spesso sapendo più cose sui movimenti nemici dei comandanti ufficiali.' },
+      { id:'culto-takhisis', continent:'ansalon', category:'templi-culti', title:'Culto della Regina dei Draghi', subtitle:'Devozione Oscura', meta:'Culto',
+        desc:'Sacerdoti oscuri e fanatici devoti a Takhisis che accompagnano l’Esercito dei Draghi.',
+        history:'Operano nell’ombra per spezzare la resistenza delle città libere e diffondere il terrore.' },
+      { id:'ere-krynn', continent:'ansalon', category:'ere', title:'Ere di Krynn', subtitle:'Cronologia Generale', meta:'Ere Storiche',
+        desc:'Le epoche principali del mondo: Era della Nascita delle Stelle, Era dei Sogni, Era della Potenza (fino al Cataclisma) ed Era della Disperazione (epoca attuale).',
+        history:'Nell’attuale Era della Disperazione gli antichi dei sembrano scomparsi da trecento anni, lasciando il mondo vulnerabile al ritorno della guerra.' },
+      { id:'cataclisma', continent:'ansalon', category:'eventi', title:'Il Cataclisma', subtitle:'La Montagna di Fuoco', meta:'Evento Apocalittico',
+        desc:'Circa tre secoli fa gli dei scagliarono una montagna infuocata su Istar per punire l’arroganza del Re Prete.',
+        history:'Rimodellò completamente la geografia di Ansalon, causando la scomparsa del vero clero e la nascita del Mare di Sangue.' },
+      { id:'guerra-lance', continent:'ansalon', category:'guerre', title:'La Guerra delle Lance', subtitle:'L’Ombra della Regina dei Draghi', meta:'Guerra in Corso',
+        desc:'La gigantesca offensiva scatenata dall’Esercito dei Draghi per conquistare Ansalon nel nome di Takhisis.',
+        history:'Le prime avanguardie dell’Ala Rossa hanno colpito Vogler e ora minacciano Kalaman e le Lande Settentrionali.' },
+      { id:'re-prete', continent:'ansalon', category:'storia-pg', title:'Il Re Prete di Istar', subtitle:'L’Orgoglio di Istar', meta:'Figura Storica',
+        desc:'Sovrano teocratico dell’Era della Potenza che pretese di sradicare ogni traccia di male dal mondo.',
+        history:'La sua presunzione nel sfidare gli stessi dei provocò il Cataclisma e la rovina del suo impero.' },
+      { id:'santuari-paladine', continent:'ansalon', category:'templi', title:'Santuari Antichi di Paladine', subtitle:'Luoghi Dimenticati', meta:'Templi',
+        desc:'Piccole cappelle e altari in pietra risalenti a prima del Cataclisma, abbandonati ma ancora pervasi da una tenue serenità.',
+        history:'Dopo secoli senza veri chierici, sono spesso usati come rifugi temporanei dai viandanti di Solamnia.' },
+      { id:'cripte-lande', continent:'ansalon', category:'dungeon', title:'Cripte delle Lande', subtitle:'Sepolcri Antichi', meta:'Dungeon',
+        desc:'Catacombe e fortezze sotterranee disseminate lungo le Lande Settentrionali, infestate da non morti e pattuglie nemiche.',
+        history:'Custodiscono armi e antichi documenti antecedenti al Cataclisma.' },
+      { id:'pietra-martin-pescatore', continent:'ansalon', category:'monumenti', title:'Pietra del Martin Pescatore', subtitle:'Monumento di Vogler', meta:'Monumento',
+        desc:'Cippo in pietra scolpito col simbolo del martin pescatore, dedicato alla memoria dei difensori caduti e di Ispin Verdescudo.',
+        history:'Sebbene Vogler sia stata devastata, il ricordo di chi ha difeso la sua gente sopravvive tra i profughi.' }
+    ];
+
+    const STORAGE_KEY = 'krynn_custom_entries_v3';
+    const DELETED_KEY = 'krynn_deleted_ids_v3';
+    let customEntries = [];
+    let deletedIds = [];
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) customEntries = JSON.parse(saved);
+      const del = localStorage.getItem(DELETED_KEY);
+      if (del) deletedIds = JSON.parse(del);
+    } catch (e) { customEntries = []; deletedIds = []; }
+
+    const state = {
+      current: 'home',
+      search: '',
+      expanded: new Set(['ansalon', 'nerathys', 'sessions', 'momenti', 'templates', 'ansalon-geografia', 'ansalon-citta', 'ansalon-personaggi', 'ansalon-religione'])
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function allEntries() {
+      const overrideMap = new Map(customEntries.map(e => [e.id, e]));
+      const base = DEFAULT_ENTRIES
+        .filter(e => !deletedIds.includes(e.id))
+        .map(e => overrideMap.has(e.id) ? overrideMap.get(e.id) : e);
+      const extra = customEntries.filter(e => !DEFAULT_ENTRIES.some(d => d.id === e.id) && !deletedIds.includes(e.id));
+      return [...base, ...extra];
+    }
+    function getSessionsSorted() {
+      return allEntries()
+        .filter(e => e.continent === 'sessioni')
+        .sort((a, b) => (b.sessionNum || 999) - (a.sessionNum || 999));
+    }
+    function getNextSessionNum() {
+      const nums = getSessionsSorted().map(s => Number(s.sessionNum) || 0);
+      return nums.length ? Math.max(...nums) + 1 : 1;
+    }
+    function getMomentiSorted() {
+      return allEntries().filter(e => e.continent === 'momenti').reverse();
+    }
+    function persistAll() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(customEntries));
+        localStorage.setItem(DELETED_KEY, JSON.stringify(deletedIds));
+      } catch (e) {
+        showToast('Errore nel salvataggio locale: fai Esporta JSON.');
+      }
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+    function getCategoryLabel(catId) {
+      if (catId === 'diario') return 'Diario di Campagna';
+      if (catId === 'momento') return 'Momenti Memorabili';
+      for (const g of STRUCTURE) {
+        if (g.id === catId) return g.label;
+        const s = g.subs.find(x => x.id === catId);
+        if (s) return s.label;
+      }
+      return catId;
+    }
+
+    function populateCategorySelect() {
+      const sel = document.getElementById('f-category');
+      sel.innerHTML = STRUCTURE.map(g =>
+        `<optgroup label="${escapeHtml(g.label)}">${g.subs.map(s => `<option value="${s.id}">${escapeHtml(s.label)}</option>`).join('')}</optgroup>`
+      ).join('');
+    }
+    function onContinentChange(val) {
+      document.getElementById('f-category-wrap').classList.toggle('hidden', val === 'sessioni' || val === 'momenti');
+    }
+
+    function buildTreeHtml() {
+      const q = state.search.trim().toLowerCase();
+      const entries = allEntries();
+
+      const continentBlock = (contId, contLabel) => {
+        const isOpen = q ? true : state.expanded.has(contId);
+        const groupsHtml = STRUCTURE.map(g => {
+          const gKey = `${contId}-${g.id}`;
+          const gOpen = q ? true : state.expanded.has(gKey);
+          const subsHtml = g.subs.map(s => {
+            const subEntries = entries.filter(e => e.continent === contId && e.category === s.id);
+            const matchesSub = !q || s.label.toLowerCase().includes(q) || subEntries.some(e => e.title.toLowerCase().includes(q));
+            if (!matchesSub) return '';
+            const count = s.id in DEITIES && contId === 'ansalon' ? DEITIES[s.id].list.length : subEntries.length;
+            const activeSub = state.current === `cat:${contId}:${s.id}`;
+            return `
+              <button onclick="navigate('cat:${contId}:${s.id}')" class="w-full flex items-center justify-between gap-2 pl-9 pr-2 py-1 rounded text-left text-xs hover:bg-card hover:text-gold transition-colors ${activeSub ? 'nav-active' : 'text-muted'}">
+                <span class="truncate">${escapeHtml(s.label)}</span>
+                ${count ? `<span class="text-[10px] px-1.5 rounded bg-obsidian text-muted/80">${count}</span>` : ''}
+              </button>
+            `;
+          }).join('');
+          if (!subsHtml) return '';
+          return `
+            <div>
+              <div class="flex items-center gap-1 pl-4 pr-2 py-1 rounded hover:bg-card text-ivory/90 cursor-pointer" onclick="toggleNode('${gKey}')">
+                <svg class="w-3 h-3 text-gold/70 tree-arrow ${gOpen ? 'open' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                <span class="truncate text-xs">${escapeHtml(g.label)}</span>
+              </div>
+              ${gOpen ? `<div class="space-y-0.5">${subsHtml}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="mt-2">
+            <div class="flex items-center gap-1 px-2 py-1.5 rounded cursor-pointer hover:bg-card ${state.current === contId ? 'nav-active' : ''}">
+              <button onclick="event.stopPropagation(); toggleNode('${contId}')" class="p-0.5 text-gold" aria-label="Espandi">
+                <svg class="w-3.5 h-3.5 tree-arrow ${isOpen ? 'open' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+              </button>
+              <span onclick="navigate('${contId}')" class="font-display text-xs tracking-[0.16em] font-bold text-gold uppercase flex-1">${contLabel}</span>
+            </div>
+            ${isOpen ? `<div class="space-y-0.5 mt-0.5">${groupsHtml}</div>` : ''}
+          </div>
+        `;
+      };
+
+      const sessOpen = q ? true : state.expanded.has('sessions');
+      const sessItems = getSessionsSorted()
+        .filter(s => !q || s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q))
+        .map(s => `
+          <button onclick="navigate('entry:${s.id}')" class="w-full text-left pl-7 pr-2 py-1 rounded text-xs truncate hover:bg-card hover:text-gold transition-colors ${state.current === `entry:${s.id}` ? 'nav-active' : 'text-muted'}">
+            ${escapeHtml(s.title)}
+          </button>
+        `).join('');
+
+      const momOpen = q ? true : state.expanded.has('momenti');
+      const momItems = getMomentiSorted()
+        .filter(m => !q || m.title.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q))
+        .map(m => `
+          <button onclick="navigate('entry:${m.id}')" class="w-full text-left pl-7 pr-2 py-1 rounded text-xs truncate hover:bg-card hover:text-gold transition-colors ${state.current === `entry:${m.id}` ? 'nav-active' : 'text-muted'}">
+            ${escapeHtml(m.title)}
+          </button>
+        `).join('');
+
+      const tplOpen = q ? true : state.expanded.has('templates');
+      const tplItems = TEMPLATES
+        .filter(t => !q || t.label.toLowerCase().includes(q))
+        .map(t => `
+          <button onclick="navigate('tpl:${t.id}')" class="w-full text-left pl-7 pr-2 py-1 rounded text-xs truncate hover:bg-card hover:text-gold transition-colors ${state.current === `tpl:${t.id}` ? 'nav-active' : 'text-muted'}">
+            ${escapeHtml(t.label)}
+          </button>
+        `).join('');
+
+      document.getElementById('tree-nav').innerHTML = `
+        <button onclick="navigate('home')" class="w-full flex items-center gap-2 px-3 py-2 rounded font-display text-xs tracking-widest uppercase hover:bg-card transition-colors ${state.current === 'home' ? 'nav-active' : 'text-parchment'}">
+          <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          Portale Krynn
+        </button>
+
+        ${continentBlock('ansalon', 'ANSALON')}
+        ${continentBlock('nerathys', 'NERATHYS')}
+
+        <!-- SESSIONI -->
+        <div class="mt-3 pt-2 border-t border-stoneborder/60">
+          <div class="flex items-center gap-1 px-2 py-1.5 rounded cursor-pointer hover:bg-card ${state.current === 'sessions' ? 'nav-active' : ''}">
+            <button onclick="event.stopPropagation(); toggleNode('sessions')" class="p-0.5 text-gold" aria-label="Espandi Sessioni">
+              <svg class="w-3.5 h-3.5 tree-arrow ${sessOpen ? 'open' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <span onclick="navigate('sessions')" class="font-display text-xs tracking-[0.16em] font-bold text-gold uppercase flex-1">SESSIONI</span>
+          </div>
+          ${sessOpen ? `<div class="space-y-0.5 mt-0.5">${sessItems || '<div class="pl-7 py-1 text-[11px] text-muted/60 italic">Nessuna sessione</div>'}</div>` : ''}
+        </div>
+
+        <!-- MOMENTI MEMORABILI -->
+        <div class="mt-2 pt-2 border-t border-stoneborder/60">
+          <div class="flex items-center gap-1 px-2 py-1.5 rounded cursor-pointer hover:bg-card ${state.current === 'momenti' ? 'nav-active' : ''}">
+            <button onclick="event.stopPropagation(); toggleNode('momenti')" class="p-0.5 text-gold" aria-label="Espandi Momenti">
+              <svg class="w-3.5 h-3.5 tree-arrow ${momOpen ? 'open' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <span onclick="navigate('momenti')" class="font-display text-xs tracking-[0.12em] font-bold text-gold uppercase flex-1">MOMENTI MEMORABILI</span>
+          </div>
+          ${momOpen ? `<div class="space-y-0.5 mt-0.5">${momItems || '<div class="pl-7 py-1 text-[11px] text-muted/60 italic">Nessun momento ancora</div>'}</div>` : ''}
+        </div>
+
+        <!-- TEMPLATE -->
+        <div class="mt-2 pt-2 border-t border-stoneborder/60">
+          <div class="flex items-center gap-1 px-2 py-1.5 rounded cursor-pointer hover:bg-card ${state.current === 'templates' ? 'nav-active' : ''}">
+            <button onclick="event.stopPropagation(); toggleNode('templates')" class="p-0.5 text-gold" aria-label="Espandi Template">
+              <svg class="w-3.5 h-3.5 tree-arrow ${tplOpen ? 'open' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <span onclick="navigate('templates')" class="font-display text-xs tracking-[0.14em] font-bold text-gold uppercase flex-1">TEMPLATE (SOLO DM)</span>
+          </div>
+          ${tplOpen ? `<div class="space-y-0.5 mt-0.5">${tplItems}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function toggleNode(key) {
+      if (state.expanded.has(key)) state.expanded.delete(key);
+      else state.expanded.add(key);
+      buildTreeHtml();
+    }
+    function handleSearch(val) {
+      state.search = val;
+      document.getElementById('search-clear').classList.toggle('hidden', !val);
+      buildTreeHtml();
+    }
+    function clearSearch() {
+      state.search = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('search-clear').classList.add('hidden');
+      buildTreeHtml();
+    }
+    function toggleSidebar(open) {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('sidebar-overlay').classList.toggle('hidden', !open);
+    }
+
+    function navigate(route) {
+      state.current = route;
+      buildTreeHtml();
+      renderBreadcrumb(route);
+      renderView(route);
+      toggleSidebar(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderBreadcrumb(route) {
+      const bc = document.getElementById('breadcrumb');
+      const parts = [`<button onclick="navigate('home')" class="hover:text-gold font-display tracking-wider uppercase">KRYNN</button>`];
+      if (route === 'ansalon') parts.push('›', '<span class="text-gold">ANSALON</span>');
+      else if (route === 'nerathys') parts.push('›', '<span class="text-gold">NERATHYS</span>');
+      else if (route === 'sessions') parts.push('›', '<span class="text-gold">SESSIONI</span>');
+      else if (route === 'momenti') parts.push('›', '<span class="text-gold">MOMENTI MEMORABILI</span>');
+      else if (route === 'templates') parts.push('›', '<span class="text-gold">TEMPLATE</span>');
+      else if (route.startsWith('cat:')) {
+        const [, cont, cat] = route.split(':');
+        parts.push('›', `<button onclick="navigate('${cont}')" class="hover:text-gold uppercase">${cont}</button>`, '›', `<span class="text-gold">${escapeHtml(getCategoryLabel(cat))}</span>`);
+      } else if (route.startsWith('entry:')) {
+        const id = route.slice(6);
+        const e = allEntries().find(x => x.id === id);
+        if (e) {
+          if (e.continent === 'sessioni') {
+            parts.push('›', `<button onclick="navigate('sessions')" class="hover:text-gold uppercase">SESSIONI</button>`, '›', `<span class="text-gold truncate">${escapeHtml(e.title)}</span>`);
+          } else if (e.continent === 'momenti') {
+            parts.push('›', `<button onclick="navigate('momenti')" class="hover:text-gold uppercase">MOMENTI MEMORABILI</button>`, '›', `<span class="text-gold truncate">${escapeHtml(e.title)}</span>`);
+          } else {
+            parts.push('›', `<button onclick="navigate('${e.continent}')" class="hover:text-gold uppercase">${e.continent}</button>`,
+              '›', `<button onclick="navigate('cat:${e.continent}:${e.category}')" class="hover:text-gold">${escapeHtml(getCategoryLabel(e.category))}</button>`,
+              '›', `<span class="text-gold truncate">${escapeHtml(e.title)}</span>`);
+          }
+        }
+      } else if (route.startsWith('tpl:')) {
+        const t = TEMPLATES.find(x => x.id === route.slice(4));
+        parts.push('›', `<button onclick="navigate('templates')" class="hover:text-gold">TEMPLATE</button>`, '›', `<span class="text-gold">${t ? escapeHtml(t.label) : ''}</span>`);
+      } else {
+        parts.push('›', '<span>Portale Principale</span>');
+      }
+      bc.innerHTML = parts.join(' ');
+    }
+
+    function renderView(route) {
+      const el = document.getElementById('view');
+      if (route === 'home') return el.innerHTML = viewHome();
+      if (route === 'ansalon') return el.innerHTML = viewContinent('ansalon');
+      if (route === 'nerathys') return el.innerHTML = viewContinent('nerathys');
+      if (route === 'sessions') return el.innerHTML = viewSessions();
+      if (route === 'momenti') return el.innerHTML = viewMomenti();
+      if (route === 'templates') return el.innerHTML = viewTemplatesIndex();
+      if (route.startsWith('tpl:')) return el.innerHTML = viewTemplateDetail(route.slice(4));
+      if (route.startsWith('cat:')) {
+        const [, cont, cat] = route.split(':');
+        return el.innerHTML = viewCategory(cont, cat);
+      }
+      if (route.startsWith('entry:')) return el.innerHTML = viewEntry(route.slice(6));
+      el.innerHTML = viewHome();
+    }
+
+    function viewHome() {
+      return `
+        <div class="fade-in space-y-10">
+          <section class="relative overflow-hidden rounded-xl border border-stoneborder bg-gradient-to-br from-[#2a2318] via-panel to-obsidian p-8 sm:p-14 text-center shadow-2xl">
+            <div class="font-sans text-[11px] uppercase tracking-[0.3em] text-gold mb-2">Dungeons &amp; Dragons 5E</div>
+            <h1 class="font-display text-5xl sm:text-7xl font-bold tracking-[0.2em] text-parchment">KRYNN</h1>
+            <p class="font-display text-sm sm:text-base uppercase tracking-[0.25em] text-gold mt-3">Atlante del Mondo di Dragonlance</p>
+            <p class="max-w-2xl mx-auto text-muted mt-6 text-base sm:text-lg italic">
+              «Le terre di Ansalon tremano sotto l’ombra della Regina dei Draghi, mentre oltre le acque oscure si estendono gli orizzonti ignoti di Nerathys.»
+            </p>
+          </section>
+
+          <section class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <button onclick="navigate('ansalon')" class="manuscript-card rounded-xl p-6 text-left flex flex-col justify-between gap-4">
+              <div>
+                <div class="font-sans text-[11px] uppercase tracking-widest text-gold mb-2">Continente</div>
+                <h2 class="font-display text-2xl font-bold tracking-wider text-parchment">ANSALON</h2>
+                <p class="text-sm text-muted mt-2">Solamnia, Lande Settentrionali, Vogler, Kalaman, i suoi eroi, i suoi nemici e le 21 divinità di Krynn.</p>
+              </div>
+              <div class="font-display text-xs uppercase tracking-widest text-gold border-t border-stoneborder pt-3 flex justify-between"><span>Esplora</span><span>→</span></div>
+            </button>
+
+            <button onclick="navigate('nerathys')" class="manuscript-card rounded-xl p-6 text-left flex flex-col justify-between gap-4">
+              <div>
+                <div class="font-sans text-[11px] uppercase tracking-widest text-muted mb-2">Continente</div>
+                <h2 class="font-display text-2xl font-bold tracking-wider text-parchment">NERATHYS</h2>
+                <p class="text-sm text-muted mt-2">Un continente ancora avvolto dalla nebbia, in attesa che le cronache dei viaggiatori ne traccino i confini.</p>
+              </div>
+              <div class="font-display text-xs uppercase tracking-widest text-gold border-t border-stoneborder pt-3 flex justify-between"><span>Apri Archivio</span><span>→</span></div>
+            </button>
+
+            <button onclick="navigate('sessions')" class="manuscript-card rounded-xl p-6 text-left flex flex-col justify-between gap-4">
+              <div>
+                <div class="font-sans text-[11px] uppercase tracking-widest text-amber-400 mb-2">Diario di Campagna</div>
+                <h2 class="font-display text-2xl font-bold tracking-wider text-parchment">SESSIONI</h2>
+                <p class="text-sm text-muted mt-2">Le cronache ordinate della compagnia, dai primi passi fino alle imprese più recenti.</p>
+              </div>
+              <div class="font-display text-xs uppercase tracking-widest text-gold border-t border-stoneborder pt-3 flex justify-between"><span>Leggi i Riassunti</span><span>→</span></div>
+            </button>
+
+            <button onclick="navigate('momenti')" class="manuscript-card rounded-xl p-6 text-left flex flex-col justify-between gap-4">
+              <div>
+                <div class="font-sans text-[11px] uppercase tracking-widest text-red-400 mb-2">Galleria</div>
+                <h2 class="font-display text-2xl font-bold tracking-wider text-parchment">MOMENTI MEMORABILI</h2>
+                <p class="text-sm text-muted mt-2">Le scene leggendarie, i colpi di scena, le citazioni epiche e le cadute rovinose che resteranno nella storia.</p>
+              </div>
+              <div class="font-display text-xs uppercase tracking-widest text-gold border-t border-stoneborder pt-3 flex justify-between"><span>Rivivi le Scene</span><span>→</span></div>
+            </button>
+
+            <button onclick="navigate('templates')" class="manuscript-card rounded-xl p-6 text-left flex flex-col justify-between gap-4 sm:col-span-2 lg:col-span-2">
+              <div>
+                <div class="font-sans text-[11px] uppercase tracking-widest text-emerald-400 mb-2">Archivio Modelli</div>
+                <h2 class="font-display text-2xl font-bold tracking-wider text-parchment">TEMPLATE (SOLO DM)</h2>
+                <p class="text-sm text-muted mt-2">Modelli rapidi per creare nuove regioni, città, personaggi, fazioni, dungeon, divinità, sessioni e momenti memorabili.</p>
+              </div>
+              <div class="font-display text-xs uppercase tracking-widest text-gold border-t border-stoneborder pt-3 flex justify-between"><span>Apri Template</span><span>→</span></div>
+            </button>
+          </section>
+        </div>
+      `;
+    }
+
+    function viewSessions() {
+      const sessions = getSessionsSorted();
+      const latest = sessions[0];
+      const older = sessions.slice(1);
+      return `
+        <div class="fade-in space-y-8">
+          <section class="session-banner rounded-xl border border-bronze/60 p-8 sm:p-12 relative overflow-hidden shadow-2xl">
+            <div class="font-sans text-[11px] uppercase tracking-[0.28em] text-gold mb-2">Cronache della Campagna</div>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-[0.12em] text-parchment">SESSIONI</h1>
+            <p class="text-muted mt-3 max-w-2xl text-base sm:text-lg">
+              Il diario ufficiale della compagnia, ordinato dall’ultima avventura giocata fino alle origini del viaggio.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button onclick="openAddModal('sessioni')" class="px-5 py-2 rounded border border-bronze bg-[#272219] hover:bg-gold hover:text-obsidian text-gold font-display text-xs uppercase tracking-wider transition-colors">+ Nuova Sessione</button>
+              <button onclick="navigate('tpl:tpl-sessione')" class="px-4 py-2 rounded border border-stoneborder bg-card hover:border-gold text-ivory font-sans text-xs transition-colors">Template Sessione</button>
+            </div>
+          </section>
+
+          ${latest ? `
+            <section>
+              <div class="font-sans text-[11px] uppercase tracking-widest text-gold mb-3">Ultima Sessione</div>
+              <button onclick="navigate('entry:${latest.id}')" class="w-full manuscript-card rounded-xl p-6 sm:p-7 text-left border-l-4 border-l-gold">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="font-sans text-[11px] uppercase tracking-wider text-gold">${escapeHtml(latest.subtitle || 'Diario di Campagna')}</span>
+                  <span class="font-sans text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#2c271d] border border-bronze text-gold">${escapeHtml(latest.meta || 'Recente')}</span>
+                </div>
+                <h2 class="font-display text-2xl text-parchment">${escapeHtml(latest.title)}</h2>
+                <p class="text-sm text-ivory/85 mt-2 leading-relaxed">${escapeHtml(latest.desc)}</p>
+                <div class="mt-4 font-display text-xs uppercase tracking-widest text-gold">Leggi il riassunto completo →</div>
+              </button>
+            </section>
+          ` : `
+            <div class="rounded-xl border border-dashed border-stoneborder bg-panel p-12 text-center space-y-3">
+              <div class="font-display text-xl text-gold">Il diario è ancora intonso</div>
+              <p class="font-sans text-sm text-muted italic">Le cronache della prima impresa attendono di essere trascritte.</p>
+            </div>
+          `}
+
+          ${older.length ? `
+            <section>
+              <h2 class="font-display text-xl text-gold border-b border-stoneborder pb-2 mb-4">Sessioni Precedenti</h2>
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${older.map(s => `
+                  <button onclick="navigate('entry:${s.id}')" class="manuscript-card rounded-lg p-5 text-left flex flex-col gap-2">
+                    <div class="flex items-start justify-between gap-2">
+                      <h3 class="font-display text-lg text-gold">${escapeHtml(s.title)}</h3>
+                      <span class="font-sans text-[10px] px-2 py-0.5 rounded border border-stoneborder text-muted shrink-0">${escapeHtml(s.meta || 'Completata')}</span>
+                    </div>
+                    <div class="font-sans text-[11px] text-muted">${escapeHtml(s.subtitle || '')}</div>
+                    <p class="text-sm text-ivory/85">${escapeHtml(s.desc)}</p>
+                  </button>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function viewMomenti() {
+      const momenti = getMomentiSorted();
+      return `
+        <div class="fade-in space-y-8">
+          <section class="moment-banner rounded-xl border border-crimson/60 p-8 sm:p-12 relative overflow-hidden shadow-2xl">
+            <div class="font-sans text-[11px] uppercase tracking-[0.28em] text-red-400 mb-2">Archivio delle Imprese</div>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-[0.12em] text-parchment">MOMENTI MEMORABILI</h1>
+            <p class="text-muted mt-3 max-w-2xl text-base sm:text-lg italic">
+              Le gesta eroiche, le citazioni destinate alla leggenda, i colpi di scena e i disastri più indimenticabili vissuti dalla compagnia.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button onclick="openAddModal('momenti')" class="px-5 py-2 rounded border border-bronze bg-[#272219] hover:bg-gold hover:text-obsidian text-gold font-display text-xs uppercase tracking-wider transition-colors">+ Nuovo Momento</button>
+              <button onclick="navigate('tpl:tpl-momento')" class="px-4 py-2 rounded border border-stoneborder bg-card hover:border-gold text-ivory font-sans text-xs transition-colors">Template Momento</button>
+            </div>
+          </section>
+
+          ${momenti.length ? `
+            <div class="grid sm:grid-cols-2 gap-6">
+              ${momenti.map(m => `
+                <button onclick="navigate('entry:${m.id}')" class="manuscript-card rounded-xl p-6 text-left flex flex-col justify-between gap-3 border-l-4 border-l-crimson">
+                  <div>
+                    <div class="flex items-start justify-between gap-2">
+                      <h3 class="font-display text-xl text-gold">${escapeHtml(m.title)}</h3>
+                      ${m.meta ? `<span class="font-sans text-[10px] px-2 py-0.5 rounded border border-stoneborder text-muted shrink-0">${escapeHtml(m.meta)}</span>` : ''}
+                    </div>
+                    ${m.subtitle ? `<div class="font-sans text-[11px] text-muted mt-1">${escapeHtml(m.subtitle)}</div>` : ''}
+                    <p class="text-sm text-ivory/85 mt-3 leading-relaxed">${escapeHtml(m.desc)}</p>
+                  </div>
+                  <div class="font-display text-[11px] uppercase tracking-widest text-gold/80 pt-2 border-t border-stoneborder/60">Leggi la scena →</div>
+                </button>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="rounded-xl border border-dashed border-stoneborder bg-panel p-12 text-center space-y-3">
+              <div class="font-display text-xl text-gold">Nessun momento trascritto</div>
+              <p class="font-sans text-sm text-muted italic">Quando un’impresa meriterà d’essere ricordata nei secoli, apparirà in queste sale.</p>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function viewContinent(cont) {
+      const isAnsalon = cont === 'ansalon';
+      const title = isAnsalon ? 'ANSALON' : 'NERATHYS';
+      const desc = isAnsalon
+        ? 'Teatro della Guerra delle Lance in Dragonlance: L’Ombra della Regina dei Draghi.'
+        : 'Oltre le rotte conosciute si stende Nerathys, un continente le cui cronache devono ancora essere scritte.';
+      return `
+        <div class="fade-in space-y-8">
+          <section class="rounded-xl border border-stoneborder bg-gradient-to-br from-[#2a2318] to-obsidian p-8">
+            <div class="font-sans text-[11px] uppercase tracking-[0.25em] text-gold mb-2">${isAnsalon ? 'Continente di Krynn' : 'Terre Inesplorate'}</div>
+            <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-[0.16em] text-parchment">${title}</h1>
+            <p class="text-muted mt-3 max-w-2xl text-lg">${desc}</p>
+            ${!isAnsalon ? `<button onclick="openAddModal('nerathys')" class="mt-5 px-4 py-2 rounded border border-bronze bg-[#272219] hover:bg-gold hover:text-obsidian text-gold font-display text-xs uppercase tracking-wider">+ Aggiungi Voce</button>` : ''}
+          </section>
+
+          ${isAnsalon ? `
+            <section>
+              <h2 class="font-display text-xl text-gold border-b border-stoneborder pb-2 mb-4">Punti Chiave</h2>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <button onclick="navigate('entry:solamnia')" class="manuscript-card rounded-lg p-4 text-left"><div class="font-display text-gold">Solamnia</div><div class="text-xs text-muted mt-1">Terra dei Cavalieri</div></button>
+                <button onclick="navigate('entry:vogler')" class="ruin-card rounded-lg p-4 text-left"><div class="font-display text-red-400">Vogler [DISTRUTTA]</div><div class="text-xs text-muted mt-1">Rasa al suolo dall’Ala Rossa</div></button>
+                <button onclick="navigate('entry:kalaman')" class="manuscript-card rounded-lg p-4 text-left"><div class="font-display text-gold">Kalaman</div><div class="text-xs text-muted mt-1">Città-fortezza strategica</div></button>
+                <button onclick="navigate('cat:ansalon:dei-luce')" class="manuscript-card rounded-lg p-4 text-left"><div class="font-display text-gold">Dei della Luce (7)</div><div class="text-xs text-muted mt-1">Paladine, Mishakal, Solinari...</div></button>
+                <button onclick="navigate('cat:ansalon:dei-equilibrio')" class="manuscript-card rounded-lg p-4 text-left"><div class="font-display text-sky-300">Dei dell’Equilibrio (7)</div><div class="text-xs text-muted mt-1">Gilean, Reorx, Lunitari...</div></button>
+                <button onclick="navigate('cat:ansalon:dei-tenebre')" class="manuscript-card rounded-lg p-4 text-left"><div class="font-display text-red-400">Dei delle Tenebre (7)</div><div class="text-xs text-muted mt-1">Takhisis, Chemosh, Nuitari...</div></button>
+              </div>
+            </section>
+          ` : ''}
+
+          <section>
+            <h2 class="font-display text-xl text-gold border-b border-stoneborder pb-2 mb-4">Categorie di ${title}</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${STRUCTURE.map(g => `
+                <div class="manuscript-card rounded-lg p-4 space-y-2">
+                  <div class="font-display text-sm text-parchment">${escapeHtml(g.label)}</div>
+                  <div class="space-y-1">
+                    ${g.subs.map(s => `<button onclick="navigate('cat:${cont}:${s.id}')" class="block w-full text-left font-sans text-xs text-muted hover:text-gold transition-colors">• ${escapeHtml(s.label)}</button>`).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function viewCategory(cont, cat) {
+      const label = getCategoryLabel(cat);
+      const entries = allEntries().filter(e => e.continent === cont && e.category === cat);
+      const isDeityCat = cont === 'ansalon' && cat in DEITIES;
+
+      if (isDeityCat) {
+        const dGroup = DEITIES[cat];
+        return `
+          <div class="fade-in space-y-6">
+            <div class="flex flex-wrap items-end justify-between gap-4 border-b border-stoneborder pb-4">
+              <div>
+                <div class="font-sans text-xs uppercase tracking-widest text-gold">Ansalon • Pantheon</div>
+                <h1 class="font-display text-3xl font-bold text-parchment mt-1">${escapeHtml(dGroup.title)}</h1>
+              </div>
+              <button onclick="openAddModal('${cont}','${cat}')" class="px-4 py-2 rounded border border-bronze bg-[#272219] hover:bg-gold hover:text-obsidian text-gold font-display text-xs uppercase tracking-wider">+ Aggiungi Voce</button>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              ${dGroup.list.map(d => `
+                <div class="manuscript-card rounded-lg p-5 border-l-4 ${dGroup.color.split(' ')[0]}">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h2 class="font-display text-xl text-parchment">${escapeHtml(d.name)}</h2>
+                      <div class="font-sans text-xs ${dGroup.color.split(' ')[1]}">${escapeHtml(d.title)}</div>
+                    </div>
+                    <span class="font-sans text-[10px] px-2 py-0.5 rounded border border-stoneborder text-muted">${escapeHtml(d.align)}</span>
+                  </div>
+                  <div class="font-sans text-xs text-muted mt-2"><strong class="text-ivory">Domini:</strong> ${escapeHtml(d.domains)} • <strong class="text-ivory">Simbolo:</strong> ${escapeHtml(d.symbol)}</div>
+                  <p class="text-sm text-ivory/85 mt-2">${escapeHtml(d.desc)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="fade-in space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-4 border-b border-stoneborder pb-4">
+            <div>
+              <div class="font-sans text-xs uppercase tracking-widest text-gold">${cont.toUpperCase()}</div>
+              <h1 class="font-display text-3xl font-bold text-parchment mt-1">${escapeHtml(label)}</h1>
+            </div>
+            <button onclick="openAddModal('${cont}','${cat}')" class="px-4 py-2 rounded border border-bronze bg-[#272219] hover:bg-gold hover:text-obsidian text-gold font-display text-xs uppercase tracking-wider">+ Aggiungi Voce</button>
+          </div>
+
+          ${entries.length ? `
+            <div class="grid sm:grid-cols-2 gap-5">
+              ${entries.map(e => `
+                <button onclick="navigate('entry:${e.id}')" class="${e.destroyed ? 'ruin-card' : 'manuscript-card'} rounded-lg p-5 text-left flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <h2 class="font-display text-xl ${e.destroyed ? 'text-red-300' : 'text-gold'}">${escapeHtml(e.title)}</h2>
+                    ${e.destroyed ? `<span class="font-sans text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-crimsonbg border border-crimson text-red-300">DISTRUTTA</span>` : ''}
+                  </div>
+                  <div class="font-sans text-[11px] uppercase tracking-wider text-muted">${escapeHtml(e.subtitle || '')} ${e.meta ? `• ${escapeHtml(e.meta)}` : ''}</div>
+                  <p class="text-sm text-ivory/85">${escapeHtml(e.desc)}</p>
+                </button>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="rounded-xl border border-dashed border-stoneborder bg-panel p-12 text-center space-y-3">
+              <div class="font-display text-xl text-gold">Archivio Silente</div>
+              <p class="font-sans text-sm text-muted italic">Nessuna cronaca è stata ancora trascritta in questa sezione.</p>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function viewEntry(id) {
+      const e = allEntries().find(x => x.id === id);
+      if (!e) return viewHome();
+      const descLabel = e.continent === 'sessioni' ? 'Riassunto Breve' : (e.continent === 'momenti' ? 'La Scena' : 'Descrizione');
+      const histLabel = e.continent === 'sessioni' ? 'Svolgimento, Indizi e Obiettivi' : (e.continent === 'momenti' ? 'Citazione e Conseguenze' : 'Storia e Cronache');
+      return `
+        <div class="fade-in grid md:grid-cols-[1fr_270px] gap-8 items-start">
+          <article class="space-y-6">
+            <header class="border-b border-stoneborder pb-4 flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <span class="font-sans text-[11px] uppercase tracking-widest text-gold">${e.continent.toUpperCase()} • ${escapeHtml(getCategoryLabel(e.category))}</span>
+                  ${e.destroyed ? `<span class="font-sans text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-crimsonbg border border-crimson text-red-300">DISTRUTTA</span>` : ''}
+                </div>
+                <h1 class="font-display text-3xl sm:text-4xl font-bold text-parchment">${escapeHtml(e.title)}</h1>
+                ${e.subtitle ? `<p class="font-display text-sm text-gold uppercase tracking-wider mt-1">${escapeHtml(e.subtitle)}</p>` : ''}
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button onclick="openEditModal('${e.id}')" class="px-3 py-1.5 rounded border border-bronze bg-[#272219] text-gold hover:bg-gold hover:text-obsidian font-sans text-xs transition-colors">Modifica</button>
+                <button onclick="deleteEntry('${e.id}')" class="px-3 py-1.5 rounded border border-crimson bg-crimsonbg text-red-300 hover:bg-crimson hover:text-white font-sans text-xs transition-colors">Elimina</button>
+              </div>
+            </header>
+
+            <section>
+              <h2 class="font-display text-lg text-gold mb-2">${descLabel}</h2>
+              <p class="text-ivory/95 leading-relaxed drop-cap">${escapeHtml(e.desc)}</p>
+            </section>
+
+            ${e.history ? `
+              <section>
+                <h2 class="font-display text-lg text-gold mb-2">${histLabel}</h2>
+                <p class="text-ivory/90 leading-relaxed whitespace-pre-line">${escapeHtml(e.history)}</p>
+              </section>
+            ` : ''}
+          </article>
+
+          <aside class="bg-panel border border-bronze/70 rounded-lg overflow-hidden font-sans text-xs shadow-xl">
+            <div class="bg-[#262118] text-gold font-display text-center py-2.5 px-3 text-sm tracking-wider border-b border-stoneborder">${escapeHtml(e.title)}</div>
+            <div class="divide-y divide-stoneborder/70">
+              <div class="flex justify-between gap-2 px-3 py-2.5"><strong class="text-muted">Sezione</strong><span class="capitalize text-ivory">${e.continent}</span></div>
+              <div class="flex justify-between gap-2 px-3 py-2.5"><strong class="text-muted">Categoria</strong><span class="text-ivory text-right">${escapeHtml(getCategoryLabel(e.category))}</span></div>
+              ${e.meta ? `<div class="flex justify-between gap-2 px-3 py-2.5"><strong class="text-muted">Stato / Tipo</strong><span class="text-ivory text-right">${escapeHtml(e.meta)}</span></div>` : ''}
+              ${e.subtitle ? `<div class="flex justify-between gap-2 px-3 py-2.5"><strong class="text-muted">Titolo</strong><span class="text-ivory text-right">${escapeHtml(e.subtitle)}</span></div>` : ''}
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    function viewTemplatesIndex() {
+      return `
+        <div class="fade-in space-y-6">
+          <section class="rounded-xl border border-stoneborder bg-gradient-to-br from-[#2a2318] to-obsidian p-8">
+            <div class="font-sans text-[11px] uppercase tracking-[0.25em] text-emerald-400 mb-2">Strumenti del Dungeon Master</div>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold text-parchment">TEMPLATE (SOLO DM)</h1>
+          </section>
+          <div class="grid sm:grid-cols-2 gap-4">
+            ${TEMPLATES.map(t => `
+              <button onclick="navigate('tpl:${t.id}')" class="manuscript-card rounded-lg p-5 text-left flex justify-between items-center gap-3">
+                <div>
+                  <div class="font-display text-base text-gold">${escapeHtml(t.label)}</div>
+                  <div class="font-sans text-xs text-muted mt-1">${escapeHtml(t.subtitle)}</div>
+                </div>
+                <span class="text-gold">→</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function viewTemplateDetail(tplId) {
+      const t = TEMPLATES.find(x => x.id === tplId);
+      if (!t) return viewTemplatesIndex();
+      return `
+        <div class="fade-in space-y-6">
+          <header class="border-b border-stoneborder pb-4 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div class="font-sans text-[11px] uppercase tracking-widest text-emerald-400">TEMPLATE (SOLO DM)</div>
+              <h1 class="font-display text-3xl font-bold text-parchment mt-1">${escapeHtml(t.label)}</h1>
+              <p class="font-sans text-xs text-muted mt-1">${escapeHtml(t.subtitle)}</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="copyTemplate('${t.id}')" class="px-4 py-2 rounded border border-stoneborder bg-card hover:border-gold text-ivory font-sans text-xs transition-colors">Copia Template</button>
+              <button onclick="useTemplate('${t.id}')" class="px-4 py-2 rounded border border-bronze bg-[#272219] hover:bg-gold hover:text-obsidian text-gold font-display text-xs uppercase tracking-wider transition-colors">Usa questo Template</button>
+            </div>
+          </header>
+
+          <pre class="bg-panel border border-stoneborder rounded-lg p-6 font-sans text-sm text-ivory/90 whitespace-pre-wrap leading-relaxed overflow-x-auto">${escapeHtml(t.raw)}</pre>
+        </div>
+      `;
+    }
+
+    function copyTemplate(tplId) {
+      const t = TEMPLATES.find(x => x.id === tplId);
+      if (!t) return;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(t.raw)
+          .then(() => showToast('Template copiato.'))
+          .catch(() => fallbackCopy(t.raw));
+      } else {
+        fallbackCopy(t.raw);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Template copiato.');
+    }
+
+    function useTemplate(tplId) {
+      const t = TEMPLATES.find(x => x.id === tplId);
+      if (!t) return;
+      openAddModal(t.defaultCont, t.defaultCat);
+      document.getElementById('f-history').value = t.raw;
+    }
+
+    function openAddModal(defaultCont = 'nerathys', defaultCat = 'png') {
+      document.getElementById('modal-title').textContent = 'Aggiungi Nuova Voce';
+      document.getElementById('entry-form').reset();
+      document.getElementById('f-edit-id').value = '';
+      document.getElementById('f-continent').value = defaultCont;
+      onContinentChange(defaultCont);
+      if (defaultCont !== 'sessioni' && defaultCont !== 'momenti') {
+        document.getElementById('f-category').value = defaultCat;
+      }
+      const m = document.getElementById('add-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function openEditModal(id) {
+      const e = allEntries().find(x => x.id === id);
+      if (!e) return;
+      document.getElementById('modal-title').textContent = 'Modifica Voce';
+      document.getElementById('f-edit-id').value = e.id;
+      document.getElementById('f-continent').value = e.continent;
+      onContinentChange(e.continent);
+      if (e.continent !== 'sessioni' && e.continent !== 'momenti') {
+        document.getElementById('f-category').value = e.category;
+      }
+      document.getElementById('f-title').value = e.title;
+      document.getElementById('f-subtitle').value = e.subtitle || '';
+      document.getElementById('f-meta').value = e.meta || '';
+      document.getElementById('f-desc').value = e.desc || '';
+      document.getElementById('f-history').value = e.history || '';
+      const m = document.getElementById('add-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeAddModal() {
+      const m = document.getElementById('add-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function saveEntry(ev) {
+      ev.preventDefault();
+      const editId = document.getElementById('f-edit-id').value;
+      const cont = document.getElementById('f-continent').value;
+      const metaVal = document.getElementById('f-meta').value.trim();
+      const cat = cont === 'sessioni' ? 'diario' : (cont === 'momenti' ? 'momento' : document.getElementById('f-category').value);
+      const existing = editId ? allEntries().find(x => x.id === editId) : null;
+      const entry = {
+        id: editId || ('custom-' + Date.now()),
+        continent: cont,
+        category: cat,
+        sessionNum: cont === 'sessioni' ? (existing?.sessionNum || getNextSessionNum()) : undefined,
+        title: document.getElementById('f-title').value.trim(),
+        subtitle: document.getElementById('f-subtitle').value.trim(),
+        meta: metaVal,
+        destroyed: metaVal.toLowerCase().includes('distrutta'),
+        desc: document.getElementById('f-desc').value.trim(),
+        history: document.getElementById('f-history').value.trim(),
+        isCustom: true
+      };
+      const idx = customEntries.findIndex(x => x.id === entry.id);
+      if (idx !== -1) customEntries[idx] = entry;
+      else customEntries.push(entry);
+      deletedIds = deletedIds.filter(d => d !== entry.id);
+      persistAll();
+      closeAddModal();
+      state.expanded.add(cont === 'sessioni' ? 'sessions' : cont);
+      navigate(`entry:${entry.id}`);
+      showToast('Voce salvata.');
+    }
+
+    function deleteEntry(id) {
+      const target = allEntries().find(x => x.id === id);
+      if (!target) return;
+      if (!confirm(`Vuoi eliminare definitivamente "${target.title}"?`)) return;
+      if (DEFAULT_ENTRIES.some(d => d.id === id)) {
+        if (!deletedIds.includes(id)) deletedIds.push(id);
+      }
+      customEntries = customEntries.filter(x => x.id !== id);
+      persistAll();
+      if (target.continent === 'sessioni') navigate('sessions');
+      else if (target.continent === 'momenti') navigate('momenti');
+      else navigate(`cat:${target.continent}:${target.category}`);
+      showToast('Voce eliminata.');
+    }
+
+    function exportData() {
+      const payload = { customEntries, deletedIds };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'krynn-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON esportato.');
+    }
+
+    function importData(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed)) {
+            customEntries = parsed;
+            deletedIds = [];
+          } else if (parsed && Array.isArray(parsed.customEntries)) {
+            customEntries = parsed.customEntries;
+            deletedIds = Array.isArray(parsed.deletedIds) ? parsed.deletedIds : [];
+          } else {
+            throw new Error('Formato non valido');
+          }
+          persistAll();
+          buildTreeHtml();
+          renderView(state.current);
+          showToast('Backup JSON importato.');
+        } catch (e) {
+          showToast('Errore: file JSON non valido.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      populateCategorySelect();
+      navigate('home');
+    });
+  </script>
+</body>
+</html>
