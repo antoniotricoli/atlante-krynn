@@ -488,7 +488,7 @@
       { id:'culto-takhisis', continent:'ansalon', category:'templi-culti', title:'Culto della Regina dei Draghi', subtitle:'Devozione Oscura', meta:'Culto',
         desc:'Sacerdoti oscuri e fanatici devoti a Takhisis che accompagnano l’Esercito dei Draghi.',
         history:'Operano nell’ombra per spezzare la resistenza delle città libere e diffondere il terrore.' },
-      { id:'ere-krynn', continent:'ansalon', category:'ere', title:'Ere di Krynn', subtitle:'Cronologia Generale', meta:'Ere Storiche',
+      { id: 'ere-krynn', continent:'ansalon', category:'ere', title:'Ere di Krynn', subtitle:'Cronologia Generale', meta:'Ere Storiche',
         desc:'Le epoche principali del mondo: Era della Nascita delle Stelle, Era dei Sogni, Era della Potenza (fino al Cataclisma) ed Era della Disperazione (epoca attuale).',
         history:'Nell’attuale Era della Disperazione gli antichi dei sembrano scomparsi da trecento anni, lasciando il mondo vulnerabile al ritorno della guerra.' },
       { id:'cataclisma', continent:'ansalon', category:'eventi', title:'Il Cataclisma', subtitle:'La Montagna di Fuoco', meta:'Evento Apocalittico',
@@ -522,6 +522,25 @@
       const del = localStorage.getItem(DELETED_KEY);
       if (del) deletedIds = JSON.parse(del);
     } catch (e) { customEntries = []; deletedIds = []; }
+
+    async function loadSharedBackup() {
+      try {
+        const res = await fetch(`./krynn-backup.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const parsed = await res.json();
+        if (Array.isArray(parsed)) {
+          customEntries = parsed;
+          deletedIds = [];
+          showToast('Dati condivisi caricati.');
+        } else if (parsed && Array.isArray(parsed.customEntries)) {
+          customEntries = parsed.customEntries;
+          deletedIds = Array.isArray(parsed.deletedIds) ? parsed.deletedIds : [];
+          showToast('Dati condivisi caricati.');
+        }
+      } catch (e) {
+        // Fallback silenzioso su localStorage o DEFAULT_ENTRIES
+      }
+    }
 
     const state = {
       current: 'home',
@@ -1314,8 +1333,9 @@
       reader.readAsText(file);
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       populateCategorySelect();
+      await loadSharedBackup();
       navigate('home');
     });
   </script>
